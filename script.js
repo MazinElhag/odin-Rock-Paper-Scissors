@@ -1,5 +1,3 @@
-let humanScore = 0;
-let computerScore = 0;
 
 
 function getComputerChoice() {
@@ -16,11 +14,10 @@ function getComputerChoice() {
             result = "scissors"
             break;
     }
-
+    console.log(result);
     return result;
 }
 
-console.log(getComputerChoice())
 
 function getHumanChoice() {
      let choice = parseInt(prompt("What's your choice(enter the choice number): \n1-rock \n2-paper \n3-scissors"))
@@ -37,11 +34,11 @@ function getHumanChoice() {
             result = "scissors"
             break;
     }
-
+    console.log(result);
     return result;
 } 
 
-console.log(getHumanChoice())
+
 
 function playRound(humanChoice, computerChoice) {
 
@@ -50,26 +47,57 @@ function playRound(humanChoice, computerChoice) {
     }
     else if (humanChoice === "rock" && computerChoice === "paper") {
         console.log("You lose! Paper beats Rock");
-        computerScore++;
-    }
-    else if (humanChoice === "paper" && computerChoice === "rock") {
-        console.log("You win! Paper beats Rock");
-        humanScore++;
-    }
-    else if (humanChoice === "scissors" && computerChoice === "rock") {
-        console.log("You lose! Rock beats Scissors");
-        computerScore++;
+        return false;
     }
     else if (humanChoice === "rock" && computerChoice === "scissors" ) {
         console.log("You win! Rock beats Scissors");
-        humanScore++;
+        return true;
+    }
+    else if (humanChoice === "paper" && computerChoice === "rock") {
+        console.log("You win! Paper beats Rock");
+        return true;
     }
     else if (humanChoice === "paper" && computerChoice === "scissors" ) {
         console.log("You lose! Scissors beats Paper");
-        computerScore++;
+        return false;
+    }
+    else if (humanChoice === "scissors" && computerChoice === "rock") {
+        console.log("You lose! Rock beats Scissors");
+        return false;
     }
     else if (humanChoice === "scissors" && computerChoice === "paper") {
         console.log("You win! Scissors beats Paper");
-        humanScore++;
+        return true;
     }
 }
+
+function playGame(rounds){
+    
+    let humanScore = 0;
+    let computerScore = 0;
+
+    for(let i = 0; i < rounds; i++){
+        let computerChoice = getComputerChoice();
+        let humanChoice = getHumanChoice();
+
+        let score = playRound(humanChoice, computerChoice);
+        if(score === true){
+            humanScore++;
+        }
+        else if(score === false){
+            computerScore++;
+        }
+    }
+
+    if (humanScore > computerScore){
+        console.log(`You Win The Game :) Good Job ${humanScore} - ${computerScore}`);
+    }
+    else if(humanScore < computerScore){
+        console.log(`You Lost The Game :( Good Luck Next Time! ${humanScore} - ${computerScore}`);
+    }
+    else {
+        console.log("Tie! No Wins The Game");
+    }
+}
+
+playGame(3);
